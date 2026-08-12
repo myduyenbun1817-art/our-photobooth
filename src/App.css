@@ -6,6 +6,7 @@ html,
 body,
 #root {
   margin: 0;
+  padding: 0;
   width: 100%;
   min-height: 100%;
 }
@@ -21,8 +22,11 @@ body {
 
 .app {
   min-height: 100vh;
+
   background: #f8eee9;
+
   color: #643d42;
+
   padding: 35px 20px 50px;
 }
 
@@ -32,27 +36,37 @@ body {
 
 .header {
   text-align: center;
+
   margin-bottom: 30px;
 }
 
 .small-hearts {
   color: #b36b76;
+
   font-size: 18px;
+
   margin-bottom: 8px;
 }
 
 .header h1 {
   margin: 0;
+
   font-size: 38px;
+
   letter-spacing: 4px;
+
   font-weight: 500;
 }
 
 .header p {
   margin-top: 12px;
+
   color: #85666b;
+
   font-size: 16px;
+
   line-height: 1.6;
+
   font-style: italic;
 }
 
@@ -62,8 +76,139 @@ body {
 
 .main-container {
   width: 100%;
+
   max-width: 1150px;
+
   margin: 0 auto;
+}
+
+/* =========================
+   ROOM
+========================= */
+
+.room-section {
+  text-align: center;
+
+  margin-bottom: 30px;
+}
+
+.room-box {
+  width: 100%;
+
+  max-width: 600px;
+
+  margin: 0 auto;
+
+  padding: 25px;
+
+  background: rgba(
+    255,
+    255,
+    255,
+    0.85
+  );
+
+  border: 2px solid white;
+
+  border-radius: 20px;
+
+  box-shadow:
+    0 8px 25px
+      rgba(70, 40, 40, 0.12);
+}
+
+.room-box h2 {
+  margin-top: 0;
+
+  color: #71434b;
+}
+
+.room-box p {
+  color: #927276;
+}
+
+.room-code {
+  display: inline-block;
+
+  margin: 10px auto;
+
+  padding: 12px 20px;
+
+  background: #f4e1e3;
+
+  border-radius: 12px;
+
+  color: #7d3e4d;
+
+  font-size: 22px;
+
+  font-weight: bold;
+
+  letter-spacing: 2px;
+
+  word-break: break-all;
+}
+
+.copy-button {
+  display: block;
+
+  margin: 10px auto 20px;
+
+  border: none;
+
+  background: #934d5c;
+
+  color: white;
+
+  padding: 10px 20px;
+
+  border-radius: 25px;
+
+  cursor: pointer;
+}
+
+.join-row {
+  display: flex;
+
+  gap: 8px;
+
+  margin-top: 15px;
+}
+
+.join-row input {
+  flex: 1;
+
+  min-width: 0;
+
+  border: 1px solid #d9babe;
+
+  border-radius: 25px;
+
+  padding: 12px 15px;
+
+  outline: none;
+
+  font-family: inherit;
+}
+
+.join-row button {
+  border: none;
+
+  border-radius: 25px;
+
+  padding: 12px 20px;
+
+  background: #934d5c;
+
+  color: white;
+
+  cursor: pointer;
+}
+
+.status {
+  margin-bottom: 0;
+
+  font-size: 14px;
 }
 
 /* =========================
@@ -72,7 +217,9 @@ body {
 
 .photobooth-stage {
   width: 100%;
+
   display: flex;
+
   justify-content: center;
 }
 
@@ -80,6 +227,7 @@ body {
   position: relative;
 
   width: 100%;
+
   max-width: 950px;
 
   min-height: 520px;
@@ -87,12 +235,18 @@ body {
   padding: 45px;
 
   border: 10px solid white;
+
   border-radius: 25px;
 
   overflow: hidden;
 
+  background-size: cover;
+
+  background-position: center;
+
   box-shadow:
-    0 15px 40px rgba(80, 45, 45, 0.22);
+    0 15px 40px
+      rgba(80, 45, 45, 0.22);
 
   transition:
     max-width 0.35s ease,
@@ -100,28 +254,29 @@ body {
 }
 
 /* =========================
-   BACKGROUND IMAGE
+   CAMERA SIZE
 ========================= */
 
-.photobooth-background {
-  position: absolute;
+.photo-frame.size-small {
+  max-width: 720px;
 
-  top: 0;
-  left: 0;
+  padding: 30px;
+}
 
-  width: 100%;
-  height: 100%;
+.photo-frame.size-medium {
+  max-width: 950px;
 
-  object-fit: cover;
-  object-position: center;
+  padding: 45px;
+}
 
-  z-index: 0;
+.photo-frame.size-large {
+  max-width: 1150px;
 
-  transition: opacity 0.3s ease;
+  padding: 60px;
 }
 
 /* =========================
-   BACKGROUND OVERLAY
+   BACKGROUND
 ========================= */
 
 .background-overlay {
@@ -129,7 +284,8 @@ body {
 
   inset: 0;
 
-  background: rgba(255, 255, 255, 0.12);
+  background:
+    rgba(255, 255, 255, 0.15);
 
   z-index: 1;
 
@@ -137,7 +293,7 @@ body {
 }
 
 /* =========================
-   PHOTOBOOTH CONTENT
+   CONTENT
 ========================= */
 
 .photobooth-content {
@@ -149,30 +305,12 @@ body {
 
   display: grid;
 
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns:
+    1fr 1fr;
 
   gap: 30px;
 
   align-items: center;
-}
-
-/* =========================
-   CAMERA SIZE
-========================= */
-
-.photo-frame.size-small {
-  max-width: 720px;
-  padding: 30px;
-}
-
-.photo-frame.size-medium {
-  max-width: 950px;
-  padding: 45px;
-}
-
-.photo-frame.size-large {
-  max-width: 1150px;
-  padding: 60px;
 }
 
 /* =========================
@@ -186,7 +324,8 @@ body {
 
   aspect-ratio: 4 / 3;
 
-  background: rgba(255, 255, 255, 0.78);
+  background:
+    rgba(255, 255, 255, 0.8);
 
   border: 5px solid white;
 
@@ -195,28 +334,26 @@ body {
   overflow: hidden;
 
   box-shadow:
-    0 8px 20px rgba(70, 40, 40, 0.18);
-
-  backdrop-filter: blur(2px);
+    0 8px 20px
+      rgba(70, 40, 40, 0.18);
 }
 
 .camera-video {
   display: block;
 
   width: 100%;
+
   height: 100%;
 
   object-fit: cover;
 
-  transform: scaleX(-1);
+  transform:
+    scaleX(-1);
 }
-
-/* =========================
-   CAMERA PLACEHOLDER
-========================= */
 
 .camera-placeholder {
   width: 100%;
+
   height: 100%;
 
   display: flex;
@@ -224,6 +361,7 @@ body {
   flex-direction: column;
 
   align-items: center;
+
   justify-content: center;
 
   text-align: center;
@@ -231,14 +369,11 @@ body {
   color: #8b676c;
 }
 
-.camera-symbol {
-  font-size: 55px;
-  margin-bottom: 10px;
-}
-
 .partner-symbol {
   font-size: 70px;
+
   color: #c27a87;
+
   margin-bottom: 8px;
 }
 
@@ -264,11 +399,14 @@ body {
   position: absolute;
 
   left: 50%;
+
   bottom: 12px;
 
-  transform: translateX(-50%);
+  transform:
+    translateX(-50%);
 
-  background: rgba(255, 255, 255, 0.92);
+  background:
+    rgba(255, 255, 255, 0.92);
 
   color: #74444d;
 
@@ -291,22 +429,27 @@ body {
   position: absolute;
 
   left: 50%;
+
   top: 50%;
 
-  transform: translate(-50%, -50%);
+  transform:
+    translate(-50%, -50%);
 
   z-index: 10;
 
   width: 120px;
+
   height: 120px;
 
   border-radius: 50%;
 
-  background: rgba(255, 255, 255, 0.92);
+  background:
+    rgba(255, 255, 255, 0.92);
 
   display: flex;
 
   align-items: center;
+
   justify-content: center;
 
   font-size: 70px;
@@ -314,18 +457,13 @@ body {
   color: #8d4655;
 
   box-shadow:
-    0 10px 30px rgba(70, 40, 40, 0.25);
+    0 10px 30px
+      rgba(70, 40, 40, 0.25);
 }
 
 /* =========================
-   CONTROLS
+   BUTTONS
 ========================= */
-
-.controls-panel {
-  text-align: center;
-
-  margin-top: 30px;
-}
 
 .start-button {
   border: none;
@@ -343,20 +481,22 @@ body {
   cursor: pointer;
 
   box-shadow:
-    0 8px 20px rgba(90, 40, 50, 0.25);
-
-  transition: 0.2s;
+    0 8px 20px
+      rgba(90, 40, 50, 0.25);
 }
 
 .start-button:hover {
-  transform: translateY(-2px);
+  transform:
+    translateY(-2px);
 
   background: #7d3e4d;
 }
 
-/* =========================
-   CAMERA CONTROLS
-========================= */
+.controls-panel {
+  text-align: center;
+
+  margin-top: 30px;
+}
 
 .camera-controls {
   display: flex;
@@ -365,7 +505,7 @@ body {
 
   gap: 12px;
 
-  margin-bottom: 25px;
+  margin-bottom: 10px;
 
   flex-wrap: wrap;
 }
@@ -397,21 +537,33 @@ body {
 
   color: #7d4651;
 
-  border: 1px solid #d8b9bd;
+  border:
+    1px solid #d8b9bd;
 }
 
 .retake-button {
   background: #ead2d4;
 
   color: #6e4047;
-
-  margin-left: 10px;
 }
 
 .capture-button:hover,
 .download-button:hover,
 .retake-button:hover {
-  transform: translateY(-2px);
+  transform:
+    translateY(-2px);
+}
+
+.capture-button:disabled {
+  opacity: 0.5;
+
+  cursor: not-allowed;
+
+  transform: none;
+}
+
+.photo-counter {
+  color: #927276;
 }
 
 /* =========================
@@ -420,6 +572,8 @@ body {
 
 .control-section {
   margin-top: 30px;
+
+  text-align: center;
 }
 
 .control-section h3 {
@@ -439,7 +593,7 @@ body {
 }
 
 /* =========================
-   CAMERA SIZE BUTTONS
+   SIZE BUTTONS
 ========================= */
 
 .size-buttons {
@@ -455,9 +609,11 @@ body {
 }
 
 .size-button {
-  border: 1px solid #d9babe;
+  border:
+    1px solid #d9babe;
 
-  background: rgba(255, 255, 255, 0.85);
+  background:
+    rgba(255, 255, 255, 0.85);
 
   color: #70434b;
 
@@ -466,16 +622,6 @@ body {
   border-radius: 25px;
 
   cursor: pointer;
-
-  transition: 0.2s;
-}
-
-.size-button span {
-  margin-right: 7px;
-}
-
-.size-button:hover {
-  transform: translateY(-2px);
 }
 
 .size-button.active {
@@ -487,7 +633,7 @@ body {
 }
 
 /* =========================
-   THEME GRID
+   THEMES
 ========================= */
 
 .theme-grid {
@@ -509,7 +655,8 @@ body {
 
   border-radius: 14px;
 
-  border: 2px solid transparent;
+  border:
+    2px solid transparent;
 
   background: white;
 
@@ -520,7 +667,8 @@ body {
   transition: 0.25s;
 
   box-shadow:
-    0 5px 15px rgba(70, 40, 40, 0.1);
+    0 5px 15px
+      rgba(70, 40, 40, 0.1);
 }
 
 .theme-card img {
@@ -546,47 +694,255 @@ body {
 }
 
 .theme-card:hover {
-  transform: translateY(-4px);
+  transform:
+    translateY(-4px);
 }
 
 .theme-card.selected {
   border-color: #934d5c;
 
-  transform: translateY(-4px);
+  transform:
+    translateY(-4px);
 
   box-shadow:
-    0 8px 20px rgba(100, 50, 60, 0.25);
+    0 8px 20px
+      rgba(100, 50, 60, 0.25);
 }
 
 /* =========================
-   RESULT
+   PHOTOS
 ========================= */
 
-.result-section {
+.photos-section {
   text-align: center;
 
   margin-top: 45px;
 }
 
-.result-section h2 {
+.photos-section h2 {
   color: #71434b;
+
+  margin-bottom: 8px;
 }
 
-.result-photo {
-  display: block;
+.photos-section p {
+  color: #927276;
+}
 
-  max-width: 600px;
+.photo-previews {
+  display: flex;
+
+  justify-content: center;
+
+  gap: 15px;
+
+  flex-wrap: wrap;
+
+  margin-top: 20px;
+}
+
+.photo-preview {
+  position: relative;
+
+  width: 150px;
+
+  background: white;
+
+  padding: 6px;
+
+  border-radius: 12px;
+
+  box-shadow:
+    0 5px 15px
+      rgba(70, 40, 40, 0.15);
+}
+
+.photo-preview img {
+  display: block;
 
   width: 100%;
 
-  margin: 20px auto;
+  aspect-ratio: 4 / 3;
 
-  border: 8px solid white;
+  object-fit: cover;
+
+  border-radius: 8px;
+}
+
+.photo-preview span {
+  position: absolute;
+
+  left: 10px;
+
+  top: 10px;
+
+  width: 25px;
+
+  height: 25px;
+
+  border-radius: 50%;
+
+  display: flex;
+
+  align-items: center;
+
+  justify-content: center;
+
+  background: white;
+
+  color: #934d5c;
+
+  font-size: 12px;
+}
+
+/* =========================
+   FRAMES
+========================= */
+
+.frame-section {
+  text-align: center;
+
+  margin-top: 50px;
+}
+
+.frame-section h2 {
+  color: #71434b;
+}
+
+.frame-section p {
+  color: #927276;
+}
+
+.frame-grid {
+  display: flex;
+
+  justify-content: center;
+
+  gap: 18px;
+
+  flex-wrap: wrap;
+
+  margin-top: 25px;
+}
+
+.frame-card {
+  width: 150px;
+
+  padding: 7px;
+
+  border:
+    2px solid transparent;
 
   border-radius: 15px;
 
+  background: white;
+
+  cursor: pointer;
+
   box-shadow:
-    0 10px 30px rgba(70, 40, 40, 0.2);
+    0 5px 15px
+      rgba(70, 40, 40, 0.12);
+
+  transition: 0.25s;
+}
+
+.frame-card img {
+  display: block;
+
+  width: 100%;
+
+  height: 230px;
+
+  object-fit: cover;
+
+  border-radius: 10px;
+}
+
+.frame-card span {
+  display: block;
+
+  padding: 8px 3px 5px;
+
+  color: #71434b;
+
+  font-size: 13px;
+}
+
+.frame-card:hover {
+  transform:
+    translateY(-5px);
+}
+
+.frame-card.selected {
+  border-color: #934d5c;
+
+  transform:
+    translateY(-5px);
+
+  box-shadow:
+    0 8px 25px
+      rgba(100, 50, 60, 0.25);
+}
+
+/* =========================
+   FINAL PREVIEW
+========================= */
+
+.final-preview {
+  margin-top: 50px;
+
+  text-align: center;
+}
+
+.final-preview h3 {
+  color: #71434b;
+}
+
+.final-strip {
+  position: relative;
+
+  width: 360px;
+
+  margin: 25px auto;
+
+  padding: 25px 20px;
+
+  background: white;
+
+  box-shadow:
+    0 12px 35px
+      rgba(70, 40, 40, 0.22);
+
+  overflow: hidden;
+}
+
+.final-strip > img:not(.frame-overlay) {
+  display: block;
+
+  width: 100%;
+
+  height: 190px;
+
+  object-fit: cover;
+
+  margin-bottom: 10px;
+}
+
+.final-strip
+  .frame-overlay {
+  position: absolute;
+
+  inset: 0;
+
+  width: 100%;
+
+  height: 100%;
+
+  object-fit: fill;
+
+  pointer-events: none;
+
+  z-index: 5;
 }
 
 /* =========================
@@ -632,7 +988,8 @@ footer {
 @media (max-width: 700px) {
 
   .app {
-    padding: 25px 12px 40px;
+    padding:
+      25px 12px 40px;
   }
 
   .header h1 {
@@ -644,19 +1001,23 @@ footer {
   .photo-frame {
     min-height: auto;
 
-    padding: 20px !important;
+    padding:
+      20px !important;
 
-    max-width: 100% !important;
+    max-width:
+      100% !important;
   }
 
   .photobooth-content {
-    grid-template-columns: 1fr;
+    grid-template-columns:
+      1fr;
 
     gap: 18px;
   }
 
   .camera-wrapper {
-    aspect-ratio: 4 / 3;
+    aspect-ratio:
+      4 / 3;
   }
 
   .theme-card {
@@ -667,79 +1028,33 @@ footer {
     height: 75px;
   }
 
-  .size-buttons {
-    flex-wrap: wrap;
+  .photo-preview {
+    width: 130px;
   }
 
-  .camera-controls {
-    flex-wrap: wrap;
-  }
-}
-/* =========================
-PHOTO THUMBNAILS
-========================= */
-
-.photo-thumbnails {
-  display: flex;
-  justify-content: center;
-  gap: 12px;
-  margin-top: 18px;
-  flex-wrap: wrap;
-}
-
-.photo-thumbnail {
-  width: 120px;
-  height: 90px;
-  background: rgba(255, 255, 255, 0.8);
-  border: 3px solid white;
-  border-radius: 12px;
-  overflow: hidden;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  color: #a77a81;
-  font-size: 20px;
-  box-shadow: 0 5px 15px rgba(70, 40, 40, 0.12);
-}
-
-.photo-thumbnail img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  display: block;
-}
-
-
-/* =========================
-PHOTO STRIP
-========================= */
-
-.result-section .result-photo {
-  max-width: 420px;
-  width: 100%;
-}
-
-
-/* =========================
-DISABLED BUTTON
-========================= */
-
-.capture-button:disabled {
-  opacity: 0.55;
-  cursor: not-allowed;
-  transform: none;
-}
-
-
-/* =========================
-MOBILE PHOTO THUMBNAILS
-========================= */
-
-@media (max-width: 700px) {
-
-  .photo-thumbnail {
-    width: 75px;
-    height: 60px;
+  .frame-card {
+    width: 120px;
   }
 
+  .frame-card img {
+    height: 190px;
+  }
+
+  .final-strip {
+    width: 300px;
+  }
+
+  .final-strip >
+    img:not(.frame-overlay) {
+    height: 155px;
+  }
+
+  .join-row {
+    flex-direction:
+      column;
+  }
+
+  .join-row button {
+    width: 100%;
+  }
 }
