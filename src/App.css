@@ -2,188 +2,744 @@
   box-sizing: border-box;
 }
 
-body {
+html,
+body,
+#root {
   margin: 0;
+  width: 100%;
+  min-height: 100%;
+}
+
+body {
+  min-width: 320px;
   font-family: Georgia, 'Times New Roman', serif;
 }
 
+/* =========================
+   APP
+========================= */
+
 .app {
   min-height: 100vh;
-  background-size: cover;
-  background-position: center;
-  background-attachment: fixed;
-  transition: background-image 0.5s ease;
+  background: #f8eee9;
+  color: #643d42;
+  padding: 35px 20px 50px;
 }
 
-.overlay {
-  min-height: 100vh;
-  padding: 40px 24px;
-  background: rgba(255, 255, 255, 0.15);
-  backdrop-filter: blur(1px);
-}
-
-/* HEADER */
+/* =========================
+   HEADER
+========================= */
 
 .header {
   text-align: center;
-  color: #6d303b;
-  margin-bottom: 35px;
+  margin-bottom: 30px;
+}
+
+.small-hearts {
+  color: #b36b76;
+  font-size: 18px;
+  margin-bottom: 8px;
 }
 
 .header h1 {
   margin: 0;
   font-size: 38px;
-  letter-spacing: 3px;
-  font-weight: 600;
+  letter-spacing: 4px;
+  font-weight: 500;
 }
 
 .header p {
   margin-top: 12px;
-  font-size: 17px;
-  color: #7d555b;
+  color: #85666b;
+  font-size: 16px;
+  line-height: 1.6;
   font-style: italic;
 }
 
-/* PHOTO AREA */
+/* =========================
+   MAIN
+========================= */
 
-.photobooth {
-  max-width: 1100px;
+.main-container {
+  width: 100%;
+  max-width: 1150px;
   margin: 0 auto;
 }
 
-.photo-area {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 25px;
+/* =========================
+   PHOTOBOOTH
+========================= */
+
+.photobooth-stage {
+  width: 100%;
+  display: flex;
+  justify-content: center;
 }
 
-.camera-box {
-  height: 420px;
-  background: rgba(255, 255, 255, 0.75);
-  border: 5px solid white;
-  border-radius: 18px;
-  box-shadow:
-    0 10px 30px rgba(80, 40, 40, 0.18),
-    0 0 0 1px rgba(120, 70, 70, 0.08);
+.photo-frame {
+  position: relative;
+
+  width: 100%;
+  max-width: 950px;
+
+  min-height: 520px;
+
+  padding: 45px;
+
+  border: 10px solid white;
+  border-radius: 25px;
+
   overflow: hidden;
+
+  box-shadow:
+    0 15px 40px rgba(80, 45, 45, 0.22);
+
+  transition:
+    max-width 0.35s ease,
+    padding 0.35s ease;
 }
+
+/* =========================
+   BACKGROUND IMAGE
+========================= */
+
+.photobooth-background {
+  position: absolute;
+
+  top: 0;
+  left: 0;
+
+  width: 100%;
+  height: 100%;
+
+  object-fit: cover;
+  object-position: center;
+
+  z-index: 0;
+
+  transition: opacity 0.3s ease;
+}
+
+/* =========================
+   BACKGROUND OVERLAY
+========================= */
+
+.background-overlay {
+  position: absolute;
+
+  inset: 0;
+
+  background: rgba(255, 255, 255, 0.12);
+
+  z-index: 1;
+
+  pointer-events: none;
+}
+
+/* =========================
+   PHOTOBOOTH CONTENT
+========================= */
+
+.photobooth-content {
+  position: relative;
+
+  z-index: 2;
+
+  width: 100%;
+
+  display: grid;
+
+  grid-template-columns: 1fr 1fr;
+
+  gap: 30px;
+
+  align-items: center;
+}
+
+/* =========================
+   CAMERA SIZE
+========================= */
+
+.photo-frame.size-small {
+  max-width: 720px;
+  padding: 30px;
+}
+
+.photo-frame.size-medium {
+  max-width: 950px;
+  padding: 45px;
+}
+
+.photo-frame.size-large {
+  max-width: 1150px;
+  padding: 60px;
+}
+
+/* =========================
+   CAMERA
+========================= */
+
+.camera-wrapper {
+  position: relative;
+
+  width: 100%;
+
+  aspect-ratio: 4 / 3;
+
+  background: rgba(255, 255, 255, 0.78);
+
+  border: 5px solid white;
+
+  border-radius: 18px;
+
+  overflow: hidden;
+
+  box-shadow:
+    0 8px 20px rgba(70, 40, 40, 0.18);
+
+  backdrop-filter: blur(2px);
+}
+
+.camera-video {
+  display: block;
+
+  width: 100%;
+  height: 100%;
+
+  object-fit: cover;
+
+  transform: scaleX(-1);
+}
+
+/* =========================
+   CAMERA PLACEHOLDER
+========================= */
 
 .camera-placeholder {
   width: 100%;
   height: 100%;
+
   display: flex;
+
   flex-direction: column;
-  justify-content: center;
+
   align-items: center;
-  color: #8b6469;
+  justify-content: center;
+
+  text-align: center;
+
+  color: #8b676c;
 }
 
-.camera-placeholder span {
-  font-size: 65px;
-  margin-bottom: 15px;
+.camera-symbol {
+  font-size: 55px;
+  margin-bottom: 10px;
+}
+
+.partner-symbol {
+  font-size: 70px;
+  color: #c27a87;
+  margin-bottom: 8px;
+}
+
+.camera-placeholder h2 {
+  margin: 5px 0;
+
+  font-size: 20px;
 }
 
 .camera-placeholder p {
-  font-size: 17px;
-  margin: 0;
+  margin: 5px 0;
+
+  line-height: 1.5;
+
+  font-size: 14px;
 }
 
-/* CONTROLS */
+/* =========================
+   CAMERA NAME
+========================= */
 
-.controls {
+.camera-name {
+  position: absolute;
+
+  left: 50%;
+  bottom: 12px;
+
+  transform: translateX(-50%);
+
+  background: rgba(255, 255, 255, 0.92);
+
+  color: #74444d;
+
+  padding: 6px 15px;
+
+  border-radius: 20px;
+
+  font-size: 12px;
+
+  letter-spacing: 2px;
+
+  white-space: nowrap;
+}
+
+/* =========================
+   COUNTDOWN
+========================= */
+
+.countdown {
+  position: absolute;
+
+  left: 50%;
+  top: 50%;
+
+  transform: translate(-50%, -50%);
+
+  z-index: 10;
+
+  width: 120px;
+  height: 120px;
+
+  border-radius: 50%;
+
+  background: rgba(255, 255, 255, 0.92);
+
+  display: flex;
+
+  align-items: center;
+  justify-content: center;
+
+  font-size: 70px;
+
+  color: #8d4655;
+
+  box-shadow:
+    0 10px 30px rgba(70, 40, 40, 0.25);
+}
+
+/* =========================
+   CONTROLS
+========================= */
+
+.controls-panel {
   text-align: center;
+
   margin-top: 30px;
 }
 
 .start-button {
   border: none;
-  background: #9d4d5c;
+
+  background: #934d5c;
+
   color: white;
-  padding: 16px 38px;
+
+  padding: 16px 40px;
+
   border-radius: 40px;
-  font-family: Georgia, 'Times New Roman', serif;
-  font-size: 19px;
+
+  font-size: 18px;
+
   cursor: pointer;
-  box-shadow: 0 6px 15px rgba(100, 40, 50, 0.25);
-  transition: all 0.2s ease;
+
+  box-shadow:
+    0 8px 20px rgba(90, 40, 50, 0.25);
+
+  transition: 0.2s;
 }
 
 .start-button:hover {
   transform: translateY(-2px);
-  background: #873d4c;
-  box-shadow: 0 9px 20px rgba(100, 40, 50, 0.3);
+
+  background: #7d3e4d;
 }
 
-.start-button:active {
-  transform: translateY(1px);
-}
+/* =========================
+   CAMERA CONTROLS
+========================= */
 
-/* THEMES */
-
-.theme-section {
-  margin-top: 25px;
-}
-
-.theme-section p {
-  color: #6d303b;
-  font-size: 16px;
-  margin-bottom: 12px;
-}
-
-.theme-buttons {
+.camera-controls {
   display: flex;
+
   justify-content: center;
-  gap: 10px;
+
+  gap: 12px;
+
+  margin-bottom: 25px;
+
   flex-wrap: wrap;
 }
 
-.theme-button {
-  border: 1px solid rgba(120, 70, 70, 0.2);
-  background: rgba(255, 255, 255, 0.8);
-  color: #6d303b;
-  padding: 9px 18px;
-  border-radius: 20px;
+.capture-button,
+.download-button,
+.retake-button {
+  border: none;
+
+  padding: 13px 25px;
+
+  border-radius: 30px;
+
   cursor: pointer;
-  font-family: Georgia, 'Times New Roman', serif;
-  transition: all 0.2s ease;
+
+  font-size: 15px;
+
+  transition: 0.2s;
 }
 
-.theme-button:hover {
+.capture-button {
+  background: #934d5c;
+
+  color: white;
+}
+
+.download-button {
   background: white;
+
+  color: #7d4651;
+
+  border: 1px solid #d8b9bd;
+}
+
+.retake-button {
+  background: #ead2d4;
+
+  color: #6e4047;
+
+  margin-left: 10px;
+}
+
+.capture-button:hover,
+.download-button:hover,
+.retake-button:hover {
   transform: translateY(-2px);
 }
 
-/* FOOTER */
+/* =========================
+   CONTROL SECTION
+========================= */
+
+.control-section {
+  margin-top: 30px;
+}
+
+.control-section h3 {
+  margin-bottom: 5px;
+
+  font-size: 19px;
+
+  color: #71434b;
+}
+
+.control-section p {
+  margin-top: 0;
+
+  font-size: 14px;
+
+  color: #927276;
+}
+
+/* =========================
+   CAMERA SIZE BUTTONS
+========================= */
+
+.size-buttons {
+  display: flex;
+
+  justify-content: center;
+
+  gap: 10px;
+
+  margin-top: 15px;
+
+  flex-wrap: wrap;
+}
+
+.size-button {
+  border: 1px solid #d9babe;
+
+  background: rgba(255, 255, 255, 0.85);
+
+  color: #70434b;
+
+  padding: 10px 20px;
+
+  border-radius: 25px;
+
+  cursor: pointer;
+
+  transition: 0.2s;
+}
+
+.size-button span {
+  margin-right: 7px;
+}
+
+.size-button:hover {
+  transform: translateY(-2px);
+}
+
+.size-button.active {
+  background: #934d5c;
+
+  color: white;
+
+  border-color: #934d5c;
+}
+
+/* =========================
+   THEME GRID
+========================= */
+
+.theme-grid {
+  display: flex;
+
+  justify-content: center;
+
+  gap: 15px;
+
+  flex-wrap: wrap;
+
+  margin-top: 18px;
+}
+
+.theme-card {
+  width: 145px;
+
+  padding: 5px;
+
+  border-radius: 14px;
+
+  border: 2px solid transparent;
+
+  background: white;
+
+  cursor: pointer;
+
+  overflow: hidden;
+
+  transition: 0.25s;
+
+  box-shadow:
+    0 5px 15px rgba(70, 40, 40, 0.1);
+}
+
+.theme-card img {
+  display: block;
+
+  width: 100%;
+
+  height: 90px;
+
+  object-fit: cover;
+
+  border-radius: 9px;
+}
+
+.theme-card span {
+  display: block;
+
+  padding: 8px 3px 5px;
+
+  color: #71434b;
+
+  font-size: 13px;
+}
+
+.theme-card:hover {
+  transform: translateY(-4px);
+}
+
+.theme-card.selected {
+  border-color: #934d5c;
+
+  transform: translateY(-4px);
+
+  box-shadow:
+    0 8px 20px rgba(100, 50, 60, 0.25);
+}
+
+/* =========================
+   RESULT
+========================= */
+
+.result-section {
+  text-align: center;
+
+  margin-top: 45px;
+}
+
+.result-section h2 {
+  color: #71434b;
+}
+
+.result-photo {
+  display: block;
+
+  max-width: 600px;
+
+  width: 100%;
+
+  margin: 20px auto;
+
+  border: 8px solid white;
+
+  border-radius: 15px;
+
+  box-shadow:
+    0 10px 30px rgba(70, 40, 40, 0.2);
+}
+
+/* =========================
+   ERROR
+========================= */
+
+.error-message {
+  max-width: 700px;
+
+  margin: 25px auto;
+
+  padding: 15px;
+
+  border-radius: 12px;
+
+  background: #f8dddd;
+
+  color: #8b4141;
+
+  text-align: center;
+}
+
+/* =========================
+   FOOTER
+========================= */
 
 footer {
   text-align: center;
+
   margin-top: 45px;
-  color: #79575d;
-  font-size: 14px;
+
+  color: #8a696e;
+
+  font-size: 13px;
+
   font-style: italic;
 }
 
-/* MOBILE */
+/* =========================
+   MOBILE
+========================= */
 
 @media (max-width: 700px) {
-  .overlay {
-    padding: 25px 15px;
+
+  .app {
+    padding: 25px 12px 40px;
   }
 
   .header h1 {
-    font-size: 26px;
-    letter-spacing: 1.5px;
+    font-size: 25px;
+
+    letter-spacing: 2px;
   }
 
-  .header p {
-    font-size: 14px;
+  .photo-frame {
+    min-height: auto;
+
+    padding: 20px !important;
+
+    max-width: 100% !important;
   }
 
-  .photo-area {
+  .photobooth-content {
     grid-template-columns: 1fr;
+
+    gap: 18px;
   }
 
-  .camera-box {
-    height: 300px;
+  .camera-wrapper {
+    aspect-ratio: 4 / 3;
   }
+
+  .theme-card {
+    width: 120px;
+  }
+
+  .theme-card img {
+    height: 75px;
+  }
+
+  .size-buttons {
+    flex-wrap: wrap;
+  }
+
+  .camera-controls {
+    flex-wrap: wrap;
+  }
+}
+/* =========================
+PHOTO THUMBNAILS
+========================= */
+
+.photo-thumbnails {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 18px;
+  flex-wrap: wrap;
+}
+
+.photo-thumbnail {
+  width: 120px;
+  height: 90px;
+  background: rgba(255, 255, 255, 0.8);
+  border: 3px solid white;
+  border-radius: 12px;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #a77a81;
+  font-size: 20px;
+  box-shadow: 0 5px 15px rgba(70, 40, 40, 0.12);
+}
+
+.photo-thumbnail img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+
+/* =========================
+PHOTO STRIP
+========================= */
+
+.result-section .result-photo {
+  max-width: 420px;
+  width: 100%;
+}
+
+
+/* =========================
+DISABLED BUTTON
+========================= */
+
+.capture-button:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+  transform: none;
+}
+
+
+/* =========================
+MOBILE PHOTO THUMBNAILS
+========================= */
+
+@media (max-width: 700px) {
+
+  .photo-thumbnail {
+    width: 75px;
+    height: 60px;
+  }
+
 }
